@@ -13,6 +13,12 @@
 #include <stdint.h>
 #include "fm1_xip.h"
 
+/* Known 1 MiB FM-1 parts; unknown IDs remain read-only. */
+static inline int fl_jedec_known(uint32_t id)
+{
+    return id == 0x856014u || id == 0xB36014u;
+}
+
 #define RAMFN  __attribute__((section(".ram_text"), noinline, used))
 #define RAMINL static inline __attribute__((always_inline))
 
